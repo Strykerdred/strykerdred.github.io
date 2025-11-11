@@ -19,15 +19,15 @@ body{
 }
 
 #myVideo {
-    position: absolute;
-    right: 0;
-    bottom: 0;
-    min-width: 100%;
-    min-height: 100%;
-    width: auto;
-    height: auto;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
     z-index: -1;
 }
+
 .container{
     padding: 10px 20px;
     position: relative;
@@ -39,15 +39,16 @@ body{
     position: absolute;
     top: 0;
     left: 0;
-    width: 25%;
+    width: 35%;
     height: 100vh;
-    background-image: url("images/background1.png");
+    background-image: url("images/background0.png"); /* Change to 1 once ur done to get image back*/
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
     opacity: 1;
     pointer-events: none;
     z-index: 1;
+    transition: 1.3s ease;
 }
 
 
@@ -56,6 +57,7 @@ nav{
     align-items: center;
     justify-content: space-between;
     flex-wrap: wrap;
+    padding: 20px 0;
 }
 
 nav ul li{
@@ -66,20 +68,97 @@ nav ul li{
 nav ul li a{
     text-decoration:double;
     color: #fff;
-    font-weight: thick;
+    font-weight: bold;
     margin : 20px;
+    font-size: 25px;
+    transition: 0.9s ease;
+}
+nav ul li a:hover{
+    color: #00aaff;
+    text-shadow: 0 0 8px #00aaff;
+}
+.content{
+    position: absolute;
+    z-index: 2;
+    color: #ffffffbd;
+    padding: 20px;
+    font-size: 17px;
+    margin-top: 160px;
+    margin-left: 950px; 
+}
+.CV{
+    position: absolute;
+    z-index: 2;
+    color: #ffffffbd;
+    padding: 20px;
+    font-size: 30px;
+    margin-top: -80px;
+    margin-left: 1650px;
+}
+.CV a{
+    text-decoration: double;
+    color: #fff;
+    font-weight: bold;
+    font-size: 25px;
+    transition: 0.9s ease;
+}
+.CV a:hover{
+    color: #00aaff;
+    text-shadow: 0 0 8px #00aaff;
+}
+.Projects {
+    position: relative;
+    background-color: #00000088;
+    padding: 30px 50px;
+    text-align: center;
 }
 
-.side-menu {
+.projects-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 20px;
+}
+
+.project {
+    background-color: #353535cc;
+    border-radius: 20px;
+    padding: 12px;
+    width: 500px;
+    text-align: center;
+    transition: transform 0.3s;
+}
+
+.project:hover {
+    transform: scale(1.10);
+}
+
+.project video {
+    width: 100%;
+    height: 400px;
+    border-radius: 3px;
+    object-fit: cover;
+    margin-bottom: 10px;
+}
+
+.project p {
+    font-size: 16px;
+    color: #fff;
+}
+
+
+
+/* .side-menu {             //edited out, didnt end up using this
     position: absolute;
     top: 50%;
-    right: 650px; /* distance from the right side */
+    right: 650px;
     transform: translateY(-50%);
     display: flex;
     flex-direction: column;
     gap: 20px;
     padding: 20px 25px;
-    background: rgba(0, 0, 0, 0.45); /* subtle glassy panel */
+    background: rgba(0, 0, 0, 0.45);
     border-radius: 12px;
     backdrop-filter: blur(6px);
     box-shadow: 0 0 12px rgba(255, 255, 255, 0.1);
@@ -97,4 +176,4 @@ nav ul li a{
 .side-menu a:hover {
     transform: translateX(5px);
     text-shadow: 0 0 8px #00aaff;
-}
+} */
