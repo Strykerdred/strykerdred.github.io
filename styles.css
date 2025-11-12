@@ -1,3 +1,7 @@
+htlm{
+    scroll-behavior: smooth;
+}
+
 *{
     margin: 0px;
     padding: 0;
@@ -9,13 +13,13 @@ body{
     color: #fff;
 }
 
-
 #header{
     width: 100%;
     height: 100vh;
     background-color: #00000088;
     position: relative;
     overflow: hidden;
+        padding-top: 120px;
 }
 
 #myVideo {
@@ -41,24 +45,32 @@ body{
     left: 0;
     width: 35%;
     height: 100vh;
-    background-image: url("images/background0.png"); /* Change to 1 once ur done to get image back*/
+    background-image: url("images/background1.png"); /* Change to 1 once ur done to get image back*/
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
     opacity: 1;
     pointer-events: none;
     z-index: 1;
-    transition: 1.3s ease;
+    will-change: opacity;
 }
 
 
-nav{
+nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: #000000cc;
+    backdrop-filter: blur(6px);
+    z-index: 10;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    flex-wrap: wrap;
-    padding: 20px 0;
+    padding: 15px 40px;
+    border-bottom: 2px solid #00aaff44;
 }
+
 
 nav ul li{
     display: inline-block;
@@ -78,46 +90,45 @@ nav ul li a:hover{
     text-shadow: 0 0 8px #00aaff;
 }
 .content{
-    position: absolute;
-    z-index: 2;
+    z-index: 9;
     color: #ffffffec;
     padding: 20px;
     font-size: 17px;
     margin-top: 160px;
     margin-left: 950px; 
+        will-change: opacity;
 }
 .About{
-    position: absolute;
-    z-index: 2;
+    z-index: 9;
     color: #ffffffec;
     padding: 20px;
     font-size: 17px;
-    margin-left: 950px;
+    margin-left: 0%;
     margin-top: 100px;;
     background-color: #00000000;
-    position: relative;
+
     text-align: center; 
 }
-.CV{
-    position: absolute;
-    z-index: 2;
-    color: #ffffffbd;
-    padding: 20px;
-    font-size: 30px;
-    margin-top: -80px;
-    margin-left: 1650px;
+.CV {
+    font-size: 22px;
 }
-.CV a{
-    text-decoration: double;
+
+.CV a {
+    text-decoration: none;
     color: #fff;
     font-weight: bold;
-    font-size: 25px;
-    transition: 0.9s ease;
+    transition: 0.3s ease;
+    padding: 10px 18px;
+    border: 2px solid #00aaff88;
+    border-radius: 10px;
 }
-.CV a:hover{
-    color: #00aaff;
-    text-shadow: 0 0 8px #00aaff;
+
+.CV a:hover {
+    background-color: #00aaff;
+    color: #000;
+    text-shadow: none;
 }
+
 .Projects {
     position: relative;
     background-color: #00000088;
@@ -170,6 +181,65 @@ nav ul li a:hover{
 div {
   transition: width 2s;
 }
+
+.project-info {
+    background-color: #000000bb;
+    color: #fff;
+    padding: 12px;
+    border-radius: 0 0 20px 20px;
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.project-info h3 {
+    margin: 0 0 8px 0;
+    font-size: 18px;
+    color: #00aaff;
+}
+
+.project-info p {
+    margin: 2px 0;
+}
+
+
+@keyframes fadeOverlay {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.About a {
+  color: #33ccff;
+}
+.About a:hover {
+  color: #88e0ff;
+}
+
+
+
+/* Animations for fade in and out */
+
+.overlay {
+  animation: fadeOverlay linear both;
+  animation-timeline: scroll(root);
+  animation-range: 0 40vh;
+}
+
+.content {
+  animation: fadeOverlay linear both;
+  animation-timeline: scroll(root);
+  animation-range: 0 40vh;
+}
+
+
+
+
+
+
 
 
 
