@@ -1,5 +1,8 @@
-htlm{
+html, body {
     scroll-behavior: smooth;
+    height: 100%;
+    margin: 0;
+    padding: 0;
 }
 
 *{
@@ -170,13 +173,13 @@ nav ul li a:hover{
     color: #fff;
 }
 .footer {
-    background-color: #0000008c;
+    background-color: #00000000;
     color: white;
     text-align: center;
     padding: 10px 0;
-    position: relative;
+    position: bottom;
     bottom: 0;
-    width: 110%;
+    width: 100%;
 }
 div {
   transition: width 2s;
